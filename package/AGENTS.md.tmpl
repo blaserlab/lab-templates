@@ -1,0 +1,13 @@
+# Maintaining {{name}}
+
+- Read DESCRIPTION and README.md. Check the active rcommons library before work.
+- Keep source data immutable. Record input versions, preprocessing,
+  exclusions, units, identifiers and output checks in inst/data-raw.
+- Keep credentials, individual machine paths and sensitive data out of Git.
+  Files under inst/ may be shipped in the installed package.
+- Document each dataset in R/data.R. When using projectData, keep the
+  registry, manifests and loader documentation consistent with the data.
+- Regenerate documentation using the project's chosen tooling. Build and
+  check changes in a clean session. Report tests and any unavailable inputs.
+- Preserve existing catalogs, version history and licenses. Ask before
+  committing, pushing, releasing or overwriting a published dataset.

@@ -1,0 +1,17 @@
+# Working on {{name}}
+
+- Read README.md, R/dependencies.R and R/configs.R before changing the analysis.
+- Work from the project root. Check getwd() and the active rcommons catalog.
+  Use rcommons::install() for explicit package changes. Preserve other users'
+  catalogs, the managed library and shared cache.
+- Keep raw data read-only. Access packaged datasets through projectData
+  where available. Put local paths in R/local_configs.R and keep credentials
+  and sensitive data out of source control.
+- Keep analysis scripts readable and explain scientific decisions, units,
+  filters and exclusions. Preserve sample identifiers and record data versions.
+- Put figure scripts in R/figs and table scripts in R/tables. Use a main()
+  function returning a named list of outputs, and call main() last.
+- Keep Quarto reports in quarto/. Source shared analysis scripts. Render
+  interactively in RStudio using the project library. Do not render via CLI.
+- Validate changed scripts and report any checks that require unavailable data
+  or interactive rendering. Do not commit or push without authorization.

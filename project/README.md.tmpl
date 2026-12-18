@@ -1,0 +1,19 @@
+# {{title}}
+
+Maintainer — {{author}}
+
+## Run the analysis
+
+Open the RStudio project. From its root, run
+
+```r
+source("R/dependencies.R")
+source("R/configs.R")
+```
+
+Document the data package, analysis order, and output locations here.
+Keep personal output paths in R/local_configs.R.
+
+Use R/figs for figure scripts, R/tables for tables and quarto/ for reports.
+Each figure or table script should call main() and return a named list.
+Render reports interactively from RStudio with the project library active.
