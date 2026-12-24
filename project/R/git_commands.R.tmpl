@@ -1,11 +1,41 @@
-# Select commands to run in the console. This file is ignored by Git.
-# gert::git_status()
-# rcommons::sync_catalog()
-# gert::git_add(c("R", "README.md", "library_catalogs"))
-# gert::git_commit("Describe the change")
-# gert::git_log()
-# gert::git_branch_create("analysis")
-# gert::git_branch_checkout("main")
-# gert::git_remote_list()
-# gert::git_pull()
-# gert::git_push()
+# Run selected lines in the console from the repository root. Git ignores this file.
+#
+# Optional setup for two existing remotes. Substitute your remote names.
+# rcommons::git_setup(primary = "origin", collaborators = "student", trunk = "main")
+#
+# New repository only. Review every file before staging the initial commit on main.
+# rcommons::git_status()
+# rcommons::git_add("*")
+# rcommons::git_diff(staged = TRUE)
+# rcommons::git_commit("Initialize analysis project")
+# rcommons::git_push_all()  # Only with a configured remote.
+#
+# Start or resume work. Replace "analysis" with your branch name.
+# rcommons::git_status(fetch = TRUE)
+# rcommons::git_easy_branch("analysis")
+# rcommons::git_update_branch()  # Refresh an existing branch when needed.
+#
+# Review edits and adjust the paths to match this change.
+# rcommons::git_status()
+# rcommons::git_diff()
+# rcommons::git_add(c("R", "README.md"))
+# rcommons::sync_catalog()  # After changing the project library.
+# rcommons::git_add("library_catalogs")
+# rcommons::git_diff(staged = TRUE)
+# rcommons::git_commit("Describe the change")
+# rcommons::git_log(5)
+#
+# From a clean working branch, merge, push to all configured remotes,
+# verify the pushes and delete the integrated local branch.
+# rcommons::git_finish()
+#
+# Alternatively, run the three steps of git_finish() separately.
+# rcommons::git_safe_merge()
+# rcommons::git_push_all()
+# rcommons::git_branch_delete("analysis")  # Only after a verified push.
+#
+# Correct a staging mistake before committing. This keeps your edits.
+# rcommons::git_unstage("README.md")
+#
+# Optional milestone on synchronized main with an up-to-date catalog.
+# rcommons::git_checkpoint("submission-v1", "Initial manuscript submission")

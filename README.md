@@ -23,12 +23,30 @@ refreshes the approved snapshot with `rcommons::template_update()`.
 Existing projects retain their files. Review .rcommons for the source and
 revision used at creation.
 
+## Work with Git
+
+Open `R/git_commands.R` in an analysis project or
+`inst/data-raw/git_commands.R` in a package. Both files are local,
+ignored by Git and fully commented. Run selected commands in the R console.
+Use a build of rcommons that exports `git_easy_branch()` and `git_finish()`
+with Git 2.23 or later on your PATH.
+
+For an empty repository, commit on `main` first. If the remote is empty,
+run `rcommons::git_push_all()` before creating a working branch.
+For routine changes, start with `rcommons::git_easy_branch("analysis")`,
+review the staged diff and commit. On a clean working branch,
+`rcommons::git_finish()` updates the main branch, pushes to all configured
+remotes and removes the local working branch after verification.
+See [Working together with Git](https://github.com/blaserlab/rcommons/blob/main/vignettes/git-workflow.Rmd)
+for fork setup, restoring files and recovering from an interrupted push.
+
 ## Customize
 
 1. Edit ordinary UTF-8 files ending in .tmpl. The suffix is removed at
    creation. Common files are rendered first. A project or package file
    with the same output path takes precedence. For example the package
-   Git exclusions explicitly track data/*.rda.
+   Git exclusions allow `data/*.rda` and ignore `inst/extdata/`. Files in
+   `inst/extdata/` can still be included in a local R package build.
 2. Use dot-gitignore.tmpl for .gitignore and _dir.tmpl for an empty
    directory. Empty directories may disappear when cloning a new project.
    Use simple filenames. Do not include symlinks, Git submodules, startup
