@@ -1,12 +1,31 @@
 # Run installation commands once in the console when a package is missing.
+
+# Link package(s) from the cache
 # rcommons::install(c("conflicted", "tidyverse"))
+
+# Install a new version from a reopsitory
 # rcommons::install("ggplot2", mode = "new")
+
+# Install from bioconductor
 # rcommons::install("bioc::BiocGenerics")
+
+# Install from github
 # rcommons::install("owner/repository")
+
+# Install from source
 # rcommons::install("/path/to/package.tar.gz")
 
+
+# Attach packages to your session
 library(conflicted)
 library(tidyverse)
+library(blaseRtools)
+
+# Deconflict function names here
+conflicted::conflict_prefer("filter", "dplyr")
+conflicted::conflict_prefer("select", "dplyr")
+conflicted::conflict_prefer("count", "dplyr")
+
 
 # Attach your project's data collection here.
 # projectData::data_attach("your.datapkg")
