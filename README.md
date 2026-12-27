@@ -1,6 +1,6 @@
 # Blaser lab templates
 
-Analysis and R package starting files for rcommons 0.1.0.9019 or later.
+Analysis and R package starting files for rcommons 0.1.0.9034 or later.
 The template repository is independent of the projects it generates.
 No companion R package is required.
 
@@ -26,15 +26,22 @@ revision used at creation.
 ## Work with Git
 
 Open `R/git_commands.R` in an analysis project or
-`inst/data-raw/git_commands.R` in a package. Both files are local,
-ignored by Git and fully commented. Run selected commands in the R console.
-Use a build of rcommons that exports `git_easy_branch()` and `git_finish()`
-with Git 2.23 or later on your PATH.
+`inst/data-raw/git_commands.R` in a package. Both scripts are tracked with the project.
+Run individual commands in RStudio. Sourcing the whole file does nothing.
+Use rcommons 0.1.0.9034 or later and Git 2.23 or later on your PATH.
+
+For existing projects, save any personal edits elsewhere before replacing
+your local script with the matching template. Remove the corresponding
+`git_commands.R` exclusion from `.gitignore`, review the script for private
+details and commit it with the ignore change. Keep local configuration and
+regenerated copies ignored. The package script stays out of source builds
+through `.Rbuildignore`.
 
 For an empty repository, commit on `main` first. If the remote is empty,
 run `rcommons::git_push_all()` before creating a working branch.
-For routine changes, start with `rcommons::git_easy_branch("analysis")`,
-review the staged diff and commit. On a clean working branch,
+For routine changes, `rcommons::git_easy_branch()` uses your login followed
+by `_working`. Review the staged diff in RStudio's Git pane and run
+`rcommons::git_commit()` to enter a message in the console. On a clean working branch,
 `rcommons::git_finish()` updates the main branch, pushes to all configured
 remotes and removes the local working branch after verification.
 See [Working together with Git](https://github.com/blaserlab/rcommons/blob/main/vignettes/git-workflow.Rmd)
